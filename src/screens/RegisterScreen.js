@@ -11,12 +11,16 @@ export default function RegisterScreen({ navigation }) {
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async () => {
+    console.log(auth.config);
+
     if (!name || !email || !password) {
-      Alert.alert('Erro', 'Preencha todos os campos');
+      // Alert.alert('Erro', 'Preencha todos os campos');
+      alert("Preencha todos os campos");
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert('Erro', 'As senhas não coincidem');
+      // Alert.alert('Erro', 'As senhas não coincidem');
+      alert("As senhas não coincidem");
       return;
     }
 
@@ -25,7 +29,8 @@ export default function RegisterScreen({ navigation }) {
       const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
       await updateProfile(userCredential.user, { displayName: name.trim() });
     } catch (error) {
-      Alert.alert('Falha no cadastro', error.message);
+      // Alert.alert('Falha no cadastro', error.message);
+      alert('Falha no cadastro ' + error.message);
     } finally {
       setLoading(false);
     }
